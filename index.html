@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nirjara❤️</title>
+
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin:0; padding:0; background:#ffeef5; color:#333; }
+    header { text-align:center; padding:20px; font-size:2rem; color:#ff4d88; }
+    .container { padding:20px; }
+    .section { background:white; padding:20px; margin:20px 0; border-radius:20px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+    .note-box { background:#fff0f7; padding:15px; border-radius:15px; margin-top:10px; }
+
+    /* Animations */
+    .fade-in { animation: fadeIn 1.5s ease; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+    .slide-up { animation: slideUp 1s ease; }
+    @keyframes slideUp { from{transform:translateY(40px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+
+    /* Slideshow */
+    .slideshow-container { position:relative; }
+    .slide-img { width:100%; border-radius:15px; display:none; }
+    .active-slide { display:block; }
+
+    /* Popup */
+    #yesPopup { position:fixed; inset:0; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; visibility:hidden; z-index:1000; }
+    #yesPopupContent { background:white; padding:30px; border-radius:20px; text-align:center; }
+
+    /* Surprise */
+    #surprisePopup { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:flex; justify-content:center; align-items:center; visibility:hidden; z-index:2000; }
+
+    /* Dark mode */
+    .theme-btn { position:fixed; bottom:20px; right:20px; padding:10px 20px; background:#ff7eb9; color:white; border:none; border-radius:10px; cursor:pointer; }
+    .dark-mode { background:#1a1a1a; color:white; }
+    .dark-mode .section { background:#333; color:white; }
+
+    /* Floating Hearts */
+    .heart { position: fixed; bottom:-10px; color:#ff5f95; animation: floatUp 6s linear infinite; }
+    @keyframes floatUp { from{ transform:translateY(0); opacity:1; } to{ transform:translateY(-600px); opacity:0; } }
+
+    /* Music Button */
+    #musicBtn { position:fixed; top:20px; right:20px; z-index:9999; padding:10px 15px; background:#ff7eb9; color:white; border:none; border-radius:10px; cursor:pointer; }
+  </style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<button id="musicBtn" onclick="toggleMusic()">Music On/Off 🎵</button>
+<audio id="bgMusic" loop>
+  <source src="music/Sajjan Raj Vaidya - Chitthi Bhitra [Official Release].mp3" type="audio/mpeg">
+</audio>
+
+<!-- ❤️ First Screen Question -->
+<div id="loveGate" style="position:fixed; inset:0; background:#ffe6f2; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; z-index:99999; padding:20px;">
+  <h1 style="color:#ff4d88; font-size:2rem;">Nirjara… k timi malai maya garxau? ❤️</h1>
+  <p style="font-size:1.2rem;">Malai jindaki vari timi sangai huna mancha mero yo jindaki ma timilai antin maya banauna mancha…</p>
+
+  <button onclick="loveYes()" style="padding:10px 20px; background:#ff7eb9; color:white; border:none; border-radius:10px; margin:10px; cursor:pointer;">Yes</button>
+  <button onclick="loveNo()" style="padding:10px 20px; background:#777; color:white; border:none; border-radius:10px; margin:10px; cursor:pointer;">No</button>
+</div>
+
+<header>help Bibek to make you happy forever❤️</header>
+<div class="container fade-in">
+
+  <!-- Photo Slideshow -->
+  <div class="section slide-up">
+    <h2>mero mutu ko one side  📸</h2>
+    <div class="slideshow-container">
+      <img src="photos/all time fav.PNG" class="slide-img active-slide">
+      <img src="photos/eyes.jpg" class="slide-img">
+      <img src="/photos/mine.jpg" class="slide-img">
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section slide-up">
+    <h2>Our Timeline ⏳</h2>
+    <div class="note-box">
+      <strong>• First bhet</strong><br>
+      <br>I still remember hami june 12 ma boleko thyem timle malai , oi bhai kina wow react gareko vaneko thyou i was in shocked timilai first sight ma herere manparako thye timle message garda i was in schocked but fine hamro katha still continue<br>
+      <strong>• Hamro second bhet</strong><br>
+     ani ferri august 03 ma hola timle ferri haha react garye vanne oi bhai react hatau vaneko thyou houston aaunu vanda aagadi timle message lekheko thyou ani taha bata mine journery starts<br><br>
+      <strong>• The best phase of us</strong><br>
+      like usual we talked from september 2024 to till now taha dekhi hami boleko continue vayo dherai up and downs aayo but we stayed
+    </div>
+  </div>
+
+  <!-- Surprise -->
+  <div class="section slide-up" style="text-align:center;">
+    <h2>Special Surprise 💍</h2>
+    <button onclick="openSurprise()" style="padding:10px 20px; background:#ff7eb9; color:white; border:none; border-radius:10px; cursor:pointer;">Open Surprise</button>
+  </div>
+</div>
+
+<!-- Surprise Popup -->
+<div id="surprisePopup">
+  <div style="background:white; padding:20px; border-radius:20px; text-align:center; max-width:90%; max-height:80vh; overflow-y:auto;">
+    <img src="photos/us.jpg" style="width:100%; border-radius:15px; margin-bottom:15px;">
+    <h2 style="color:#ff4d88;">You are the best thing that ever happened to me ❤️</h2>
+    <p id="loveStory">
+      <!-- Your summarized story goes here -->
+       
+Dear nirjara ,purano kura gardina dherai ups and down aayo mero side bata dherai mistake vayo nirjara as a men timilai khusi ra stability dina sakdina mero anger issues ra jealous behvaiour but honestly i love you so much purano kura birsideau mani birsinxu lets start new journey kasam hath xaddina timro dream pura hunu jel saman ra saas rahanu jel saman timro sath ma hunxu mero ni hath na xadideau paila aafnai life ma bachthyem aaba lets start this journey if youre ready ? if timi ready xau vanne bibek i am ready vanera whatsapp ma message garnus ani please timro ghar ko bhale lai side lagau maile call garda jaile karaunxa......
+best regards,
+bibek
+    
+    </p>
+    <button onclick="closeSurprise()" style="padding:10px 20px; background:#ff7eb9; color:white; border:none; border-radius:10px; margin-top:10px; cursor:pointer;">Close</button>
+  </div>
+</div>
+
+
+<!-- Dark Mode Button -->
+<button class="theme-btn" onclick="toggleTheme()">Switch Theme</button>
+
+<script>
+  /* Love Gate */
+  function loveYes(){ document.getElementById('loveGate').style.display='none'; }
+  function loveNo(){ alert('I will always wait for you ❤️'); window.close(); }
+
+  /* Music */
+  let musicPlaying = false;
+  const bgm = document.getElementById('bgMusic');
+  function toggleMusic(){ if(!musicPlaying){ bgm.play(); musicPlaying=true; } else { bgm.pause(); musicPlaying=false; } }
+
+  /* Surprise */
+  function openSurprise(){ document.getElementById('surprisePopup').style.visibility='visible'; }
+  function closeSurprise(){ document.getElementById('surprisePopup').style.visibility='hidden'; }
+
+  /* Slideshow */
+  let slideIndex = 0;
+  function showSlides(){
+    let slides=document.getElementsByClassName('slide-img');
+    for(let i=0;i<slides.length;i++) slides[i].classList.remove('active-slide');
+    slideIndex=(slideIndex+1)%slides.length;
+    slides[slideIndex].classList.add('active-slide');
+    setTimeout(showSlides,2500);
+  }
+  showSlides();
+
+  /* Floating Hearts */
+  function createHeart(){
+    const heart=document.createElement('div');
+    heart.className='heart'; heart.innerHTML='❤';
+    heart.style.left=Math.random()*100+'vw';
+    heart.style.fontSize=(20+Math.random()*20)+'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  }
+  setInterval(createHeart,500);
+
+  /* Theme */
+  function toggleTheme(){ document.body.classList.toggle('dark-mode'); }
+</script>
+
+</body>
+</html>
